@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>CardPulse — Le marché TCG</title>
+  <meta name="description" content="Suivi des prix de cartes Pokémon et Riftbound, boutiques belges et ouverture de boosters virtuels.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="CardPulse accueil"><span class="mark">C</span> cardpulse</a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <button class="nav-link active" data-page="market">Marché</button>
+      <button class="nav-link" data-page="boosters">Boosters</button>
+      <button class="nav-link" data-page="collection">Collection</button>
+      <button class="nav-link" data-page="shops">Boutiques</button>
+    </nav>
+    <span class="country">BELGIQUE <span aria-hidden="true">⌄</span></span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="kicker">LE MARCHÉ DES CARTES À COLLECTIONNER</p>
+        <h1>Acheter au bon moment.</h1>
+        <p class="intro-copy">Repère les cartes qui baissent, compare les prix et garde un œil sur les boutiques près de chez toi.</p>
+      </div>
+      <div class="game-tabs" role="group" aria-label="Jeu">
+        <button class="game-tab active" data-game="pokemon">Pokémon</button>
+        <button class="game-tab" data-game="riftbound">Riftbound</button>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Résumé du marché">
+      <article class="summary"><span>Cartes suivies</span><strong id="statCount">03</strong><small>Dans ta watchlist</small></article>
+      <article class="summary"><span>Plus forte baisse</span><strong class="green">−18,4 %</strong><small>Sur 30 jours · exemple</small></article>
+      <article class="summary"><span>Cartes en baisse</span><strong id="statDown">04</strong><small>Dans la sélection affichée</small></article>
+      <article class="summary"><span>Zone suivie</span><strong>Belgique</strong><small>Magasins locaux</small></article>
+    </section>
+
+    <section id="page-market" class="page">
+      <div class="content-grid">
+        <div class="main-column">
+          <section class="surface">
+            <div class="section-heading">
+              <div><p class="kicker">À SURVEILLER</p><h2>Les prix qui reculent</h2></div>
+              <span class="plain-label">Données de démonstration</span>
+            </div>
+            <div class="filters">
+              <input id="search" type="search" placeholder="Chercher une carte ou une extension…" aria-label="Chercher une carte">
+              <select id="sort" aria-label="Trier les cartes">
+                <option value="drop">Plus forte baisse</option>
+                <option value="price">Prix le plus bas</option>
+                <option value="name">Nom A–Z</option>
+              </select>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Carte</th><th>Prix indicatif</th><th>Évolution 30 j.</th><th>Tendance</th><th></th></tr></thead>
+                <tbody id="marketRows"></tbody>
+              </table>
+            </div>
+            <p class="disclaimer">Les prix et variations affichés sont fictifs : ils servent à tester le site et ne sont pas des cotations actuelles. Une baisse ne garantit pas une hausse future. Compare toujours l’édition, la langue, l’état et les ventes conclues.</p>
+          </section>
+
+          <section class="surface explainer">
+            <p class="kicker">COMMENT ÇA MARCHE</p>
+            <h2>Un radar, pas une boule de cristal.</h2>
+            <p>Une baisse de prix peut être une occasion de comparer les offres, mais elle peut aussi continuer. CardPulse doit t'aider à repérer les mouvements, pas te promettre un bénéfice.</p>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="surface">
+            <div class="section-heading compact"><div><p class="kicker">TA SÉLECTION</p><h2>Watchlist</h2></div></div>
+            <div id="watchlist" class="watchlist"></div>
+          </section>
+          <section class="surface">
+            <div class="section-heading compact"><div><p class="kicker">EN BELGIQUE</p><h2>Boutiques à consulter</h2></div><button class="text-button" data-go="shops">Tout voir →</button></div>
+            <div class="mini-shop"><strong>Le Coin des Barons</strong><span>Charleroi</span><a href="https://www.google.com/maps/search/?api=1&query=Le+Coin+des+Barons+Charleroi" target="_blank" rel="noreferrer">Voir sur la carte ↗</a></div>
+            <div class="mini-shop"><strong>Frishtik TCG</strong><span>Courcelles</span><a href="https://www.google.com/maps/search/?api=1&query=Frishtik+TCG+Courcelles" target="_blank" rel="noreferrer">Voir sur la carte ↗</a></div>
+            <div class="mini-shop"><strong>Smartoys</strong><span>Plusieurs villes</span><a href="https://www.smartoys.be/" target="_blank" rel="noreferrer">Site officiel ↗</a></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-boosters" class="page hidden">
+      <section class="surface booster-layout">
+        <div class="booster-copy">
+          <p class="kicker">OUVERTURE VIRTUELLE</p><h2>Un paquet. Cinq cartes.</h2>
+          <p>Ouvre un booster gratuit pour découvrir des cartes au hasard et les ajouter à ta collection de démonstration.</p>
+          <button id="openPack" class="primary-button">Ouvrir un booster</button>
+          <p class="fine-print">Simulation sans achat, sans mise et sans valeur réelle. Les tirages ne reproduisent pas les probabilités officielles.</p>
+        </div>
+        <div class="pack-art"><span id="packGame">POKÉMON</span><b>BOOSTER<br>PACK</b><i>✦</i></div>
+      </section>
+      <section class="surface"><div class="section-heading"><div><p class="kicker">DERNIER TIRAGE</p><h2>Cartes obtenues</h2></div><span id="pullCountLabel" class="plain-label">0 carte</span></div><div id="pulls" class="card-grid"></div><p id="packHint" class="empty-state">Ton prochain booster apparaîtra ici.</p></section>
+    </section>
+
+    <section id="page-collection" class="page hidden">
+      <section class="surface"><div class="section-heading"><div><p class="kicker">TON ESPACE</p><h2>Ma collection</h2></div><span id="collectionCount" class="plain-label">0 carte</span></div><div id="collectionGrid" class="card-grid"></div><p id="collectionEmpty" class="empty-state">Aucune carte pour le moment. Ouvre un booster virtuel pour commencer.</p></section>
+    </section>
+
+    <section id="page-shops" class="page hidden">
+      <section class="surface"><div class="section-heading"><div><p class="kicker">POINTS DE VENTE</p><h2>Boutiques en Belgique</h2><p class="section-copy">Quelques adresses à vérifier avant de te déplacer.</p></div></div>
+        <div class="shop-list">
+          <article class="shop-row"><div><h3>Le Coin des Barons</h3><p>Boulevard Joseph Tirou 121, 6000 Charleroi</p><small>Cartes à collectionner · disponibilité à confirmer</small></div><a target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&query=Boulevard+Joseph+Tirou+121+Charleroi">Itinéraire ↗</a></article>
+          <article class="shop-row"><div><h3>Frishtik TCG</h3><p>Rue du Général de Gaulle 44, 6180 Courcelles</p><small>Boutique TCG · disponibilité à confirmer</small></div><a target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&query=Rue+du+General+de+Gaulle+44+Courcelles">Itinéraire ↗</a></article>
+          <article class="shop-row"><div><h3>Smartoys</h3><p>Plusieurs magasins en Belgique</p><small>Catalogue et stock variables selon le magasin</small></div><a target="_blank" rel="noreferrer" href="https://www.smartoys.be/">Site officiel ↗</a></article>
+          <article class="shop-row"><div><h3>Outpost</h3><p>Rue de la Tribune 8, 1000 Bruxelles</p><small>Jeux et cartes · vérifier les stocks</small></div><a target="_blank" rel="noreferrer" href="https://web.outpost.be/fr/trading-card-games/pokemon">Boutique ↗</a></article>
+        </div>
+        <p class="disclaimer">Les adresses, activités et disponibilités peuvent changer. Vérifie directement auprès de chaque boutique si elle vend la carte recherchée, si elle a du stock et si elle propose le retrait en magasin.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer><a class="wordmark footer-brand" href="#"><span class="mark">C</span> cardpulse</a><span>Prototype indépendant · Belgique · 2026</span><p>Pokémon est une marque de ses ayants droit. Riftbound est une marque de Riot Games. Ce projet n’est affilié à aucune de ces sociétés.</p></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
